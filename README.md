@@ -12,15 +12,19 @@
 
 <a href="https://github.com/topics/go"><img src="https://img.shields.io/static/v1?label=&amp;message=rust&amp;color=brightgreen" style="max-width: 100%;"></a> <a href="https://github.com/topics/web-scraping"><img src="https://img.shields.io/static/v1?label=&amp;message=Web%20Scraping&amp;color=important" style="max-width: 100%;"></a>
 
+- [What is web scraping with Rust?](#what-is-web-scraping-with-rust)
   - [Installing and running Rust](#installing-and-running-rust)
-    - [Installing Rust on Windows](#installing-rust-on-windows)
-    - [Installing Rust on macOS and Linux](#installing-rust-on-macos-and-linux)
   - [Rust web scraper for scraping book data](#rust-web-scraper-for-scraping-book-data)
     - [Setup](#setup)
     - [Making an HTTP request](#making-an-http-request)
     - [Parsing HTML with scraper](#parsing-html-with-scraper)
     - [Writing scraped data to a CSV file](#writing-scraped-data-to-a-csv-file)
   - [Running the code](#running-the-code)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 Rust is rapidly gaining attention as a programming language offering performance just as high as C/C++, especially regarding web scraping. However, unlike Python, which is relatively easy to learn, oftentimes at the cost of performance, Rust can be tricky to figure out. 
 
@@ -29,6 +33,18 @@ It doesn't mean that scraping with Rust is not possible or extremely hard. Scrap
 This article will guide you an overview of the process of writing a fast and efficient Rust web scraper.
 
 For a detailed explanation, [see this blog post](https://oxylabs.io/blog/rust-web-scraping?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877).
+
+## What is web scraping with Rust?
+
+Web scraping with Rust means doing the usual three steps — request, parse, write — in a compiled,
+memory-safe language. In practice that is the `reqwest` crate for HTTP, the `scraper` crate for
+selecting nodes with CSS selectors, and `csv` or `serde` for the output.
+
+What Rust brings is throughput and the absence of a runtime surprise: errors are values you have to
+handle, so a page that does not match your selector fails where you can see it rather than three
+functions later. The cost is a compile step and a stricter type system than a scripting language
+asks for. This tutorial builds a complete scraper against a sample bookstore and writes the results
+to CSV.
 
 ## Installing and running Rust
 
@@ -78,7 +94,6 @@ fn main() {
 
 Open https://books.toscrape.com/ in Chrome and examine the HTML markup of the web page.
 
-![books to scrape source code](https://oxylabs.io/blog/images/2021/12/book_container-1.png)
 
 
 
@@ -176,3 +191,58 @@ $ cargo run
 ```
 
 If you wish to find out more about web scraping with Rust, see our [blog post](https://oxylabs.io/blog/rust-web-scraping?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Project setup | `cargo new` and the dependencies added to `Cargo.toml` |
+| Making a request | A blocking `reqwest` call returning the page as text |
+| Parsing HTML | The `scraper` crate and a `Selector` matching the product nodes |
+| Extracting fields | Titles and prices read out of the matched elements |
+| Writing a CSV | The `csv` crate serialising each record to a file |
+| Running it | `cargo run`, and what the finished output looks like |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Which crates do I need?
+
+`reqwest` for the request, `scraper` for parsing and selecting, and `csv` for the output. `tokio` joins them if you want the async version rather than the blocking client used here.
+
+### Blocking or async reqwest?
+
+Blocking is simpler and is what this tutorial uses — it reads like a script. Async pays off once you are fetching many pages at once and want them in flight together.
+
+### Why does my selector match nothing?
+
+Either the selector is wrong, or the content is not in the HTML the server returned because the page renders it in the browser. Print the fetched body and search it before changing the selector.
+
+### Can Rust scrape JavaScript-heavy pages?
+
+Not with `reqwest` alone, which performs a plain HTTP request. Drive a real browser, or have [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877) render the page and return finished HTML for `scraper` to parse.
+
+### Is Rust a sensible choice for scraping?
+
+For a one-off extraction, a scripting language will be quicker to write. For a long-running service where throughput and predictable memory use matter, Rust's compile-time guarantees earn their keep.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877)
+- [Web scraping with Rust](https://oxylabs.io/blog/rust-web-scraping?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877) — the full write-up
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-with-rust&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
